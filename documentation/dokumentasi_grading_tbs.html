@@ -1,0 +1,123 @@
+<!doctype html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Dokumentasi Grading TBS Berbasis Computer Vision</title><style>
+:root{--ink:#18232a;--muted:#5a6872;--line:#dce3e8;--paper:#f5f7f2;--white:#fff;--green:#2f7d57;--lime:#b7c93d;--amber:#d8942c;--red:#b84b3f;--blue:#3577a8;--dark:#14251f}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.62 Arial,Helvetica,sans-serif} a{color:var(--blue)}
+.hero{min-height:72vh;padding:34px 28px 44px;color:white;background:linear-gradient(90deg,rgba(20,37,31,.9),rgba(20,37,31,.58),rgba(20,37,31,.28)),url("../runs/detect/palm_oil_optimized-2/val_batch0_pred.jpg") center/cover;display:flex;flex-direction:column;justify-content:space-between}
+.tech .hero{background:linear-gradient(90deg,rgba(20,37,31,.92),rgba(20,37,31,.72),rgba(20,37,31,.36)),url("../runs/detect/palm_oil_optimized-2/results.png") center/cover}
+.hero-top,.hero-content,.hero-metrics,main{max-width:1180px;width:100%;margin-left:auto;margin-right:auto}.hero-top{display:flex;justify-content:space-between;gap:20px}.brand{font-weight:700}.date{opacity:.86;text-align:right;font-size:13px}.hero-content{margin-top:56px}
+h1{max-width:850px;margin:0 0 18px;font-size:clamp(34px,6.2vw,68px);line-height:1;letter-spacing:0}.lead{max-width:760px;margin:0;font-size:19px;color:rgba(255,255,255,.9)}
+.hero-metrics{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px}.metric{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);padding:16px;border-radius:8px;backdrop-filter:blur(2px)}.metric b{display:block;font-size:28px;line-height:1;margin-bottom:7px}.metric span{color:rgba(255,255,255,.83);font-size:13px}
+main{padding:42px 28px 72px}section{margin:0 0 46px}h2{font-size:28px;line-height:1.16;margin:0 0 16px}h3{font-size:18px;margin:24px 0 10px}p{margin:0 0 14px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 14px 34px rgba(23,32,38,.09)}.note{border-left:4px solid var(--green);padding:12px 14px;background:#eef5ef;border-radius:6px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--white);border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 18px}th,td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#eaf0ed;color:var(--ink)}tr:last-child td{border-bottom:none}.table-scroll{overflow:auto}
+.process{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}.step{min-height:108px;border-radius:8px;padding:14px;color:#fff}.step b{display:block;margin-bottom:8px}.step span{font-size:13px;opacity:.92}.step:nth-child(1){background:var(--green)}.step:nth-child(2){background:var(--blue)}.step:nth-child(3){background:#4d6680}.step:nth-child(4){background:var(--amber)}.step:nth-child(5){background:var(--red)}.step:nth-child(6){background:#59633a}
+.chart-title{font-weight:700;margin:0 0 10px}.bar-chart{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:145px 1fr 82px;gap:10px;align-items:center}.bar-label{font-size:13px;color:var(--ink)}.bar-track{height:13px;background:#e5ebe8;border-radius:999px;overflow:hidden}.bar-fill{display:block;height:100%;border-radius:999px}.bar-row b{text-align:right;font-size:13px}
+figure{margin:0}.image-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;box-shadow:0 10px 24px rgba(23,32,38,.08)}.image-card img{display:block;width:100%;max-height:620px;object-fit:contain;border-radius:6px}.wide img{max-height:none}.image-card figcaption{font-size:13px;color:var(--muted);margin-top:8px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2f1;border:1px solid var(--line);border-radius:6px;padding:2px 5px;color:#1e3430}
+@media(max-width:850px){.hero-metrics,.grid,.grid-3,.gallery,.process{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr}.bar-row b{text-align:left}h1{font-size:38px}}
+@media print{body{background:white}.hero{min-height:auto}.panel,.image-card{box-shadow:none}section{break-inside:avoid}.gallery,.grid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body class=''>
+<header class='hero'><div class='hero-top'><div class='brand'>Grading TPH/TBS</div>
+<div class='date'>Dokumen diperbarui<br>10 Juni 2026</div></div>
+<div class='hero-content'><h1>Dokumentasi Grading TBS Berbasis Computer Vision</h1><p class='lead'>Dokumen ini merangkum dataset, tuning optimizer, training YOLO, evaluasi visual, benchmark runtime, dan opsi deployment mobile.</p></div>
+<div class='hero-metrics'>
+<div class='metric'><b>97.54%</b><span>mAP50 test</span></div>
+<div class='metric'><b>76.57%</b><span>mAP50-95 test</span></div>
+<div class='metric'><b>MuSGD</b><span>optimizer terbaik 20 epoch</span></div>
+<div class='metric'><b>7.065</b><span>total gambar dataset</span></div>
+</div></header><main>
+<section><h2>Ringkasan Eksekutif</h2>
+<div class='grid'><div class='panel'>
+<p><b>Model akhir sudah layak sebagai baseline kuat untuk grading visual TBS.</b> Pada test split, model mencapai precision 93.12%, recall 94.65%, mAP50 97.54%, dan mAP50-95 76.57%.</p>
+<p><b>Tuning optimizer memilih MuSGD.</b> Benchmark 20 epoch menunjukkan objective score tertinggi 0,399 dengan mAP50-95 76.27%.</p>
+<p><b>Deployment dibuat bertahap.</b> ONNX dan TFLite FP32/FP16 siap untuk uji awal; INT8 tetap opsional karena kalibrasi dataset memakan waktu lebih lama.</p>
+</div><div class='panel'>
+<div class="chart-title">Total objek per kelas</div>
+<div class="bar-chart">
+<div class="bar-row"><span class="bar-label">kurang masak</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:#d8942c"></span></span><b>3.788</b></div>
+<div class="bar-row"><span class="bar-label">masak</span><span class="bar-track"><span class="bar-fill" style="width:73.55%;background:#2f7d57"></span></span><b>2.786</b></div>
+<div class="bar-row"><span class="bar-label">mentah</span><span class="bar-track"><span class="bar-fill" style="width:92.82%;background:#b7c93d"></span></span><b>3.516</b></div>
+<div class="bar-row"><span class="bar-label">terlalu masak</span><span class="bar-track"><span class="bar-fill" style="width:85.22%;background:#b84b3f"></span></span><b>3.228</b></div>
+</div>
+</div></div></section>
+<section><h2>Alur Sistem</h2><p>Alur dibuat agar operator cukup mengunggah foto TBS, lalu model menampilkan bounding box dan kelas kematangan. Output tetap dapat direview manual untuk audit lapangan.</p>
+<div class='process'><div class='step'><b>1. Foto</b><span>Input gambar TBS dari kamera atau file.</span></div><div class='step'><b>2. Preprocess</b><span>Resize sesuai imgsz dan normalisasi internal YOLO.</span></div><div class='step'><b>3. Deteksi</b><span>YOLO menghasilkan bbox, class, confidence.</span></div><div class='step'><b>4. Grading</b><span>Kelas: mentah, kurang masak, masak, terlalu masak.</span></div><div class='step'><b>5. Validasi</b><span>Operator mengecek hasil dan confidence.</span></div><div class='step'><b>6. Simpan</b><span>Artifact dan hasil bisa dipakai untuk audit.</span></div></div></section>
+<section><h2>Dataset dan Distribusi Label</h2>
+<p>Dataset Roboflow `palm-oil-1` berisi split train, valid, dan test. Selain jumlah gambar, dokumentasi ini menampilkan jumlah label kosong/background dan jumlah objek per kelas.</p>
+<div class='table-scroll'>
+<table><thead><tr><th>Split</th><th>Images</th><th>Labels</th><th>Label kosong</th><th>Total objek</th><th>Kurang masak</th><th>Masak</th><th>Mentah</th><th>Terlalu masak</th></tr></thead><tbody><tr><td>train</td><td>4.962</td><td>4.962</td><td>336</td><td>9.305</td><td>2.637</td><td>1.959</td><td>2.448</td><td>2.261</td></tr><tr><td>valid</td><td>1.403</td><td>1.403</td><td>92</td><td>2.655</td><td>757</td><td>556</td><td>706</td><td>636</td></tr><tr><td>test</td><td>700</td><td>700</td><td>45</td><td>1.358</td><td>394</td><td>271</td><td>362</td><td>331</td></tr></tbody></table>
+</div><div class='grid'><div class='panel'>
+<div class="chart-title">Total objek per kelas</div>
+<div class="bar-chart">
+<div class="bar-row"><span class="bar-label">kurang masak</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:#d8942c"></span></span><b>3.788</b></div>
+<div class="bar-row"><span class="bar-label">masak</span><span class="bar-track"><span class="bar-fill" style="width:73.55%;background:#2f7d57"></span></span><b>2.786</b></div>
+<div class="bar-row"><span class="bar-label">mentah</span><span class="bar-track"><span class="bar-fill" style="width:92.82%;background:#b7c93d"></span></span><b>3.516</b></div>
+<div class="bar-row"><span class="bar-label">terlalu masak</span><span class="bar-track"><span class="bar-fill" style="width:85.22%;background:#b84b3f"></span></span><b>3.228</b></div>
+</div>
+</div>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/labels.jpg" alt="Distribusi label dan posisi bounding box dari Ultralytics"><figcaption>Distribusi label dan posisi bounding box dari Ultralytics</figcaption></figure>
+</div></section>
+<section><h2>Hyperparameter Tuning dan Training</h2>
+<p>Notebook menjalankan benchmark optimizer selama 20 epoch per optimizer. Hasil terbaik dipakai sebagai input training final 50 epoch. Optimizer terbaik adalah <b>MuSGD</b>.</p>
+<div class='table-scroll'>
+<table><thead><tr><th>Optimizer</th><th>Status</th><th>Best epoch</th><th>Precision</th><th>Recall</th><th>mAP50</th><th>mAP50-95</th><th>Val loss</th><th>Score</th><th>Durasi</th></tr></thead><tbody><tr><td>SGD</td><td>ok</td><td>20</td><td>90.01%</td><td>93.42%</td><td>96.33%</td><td>75.33%</td><td>2,272</td><td>0,391</td><td>360,5 s</td></tr><tr><td>Adam</td><td>ok</td><td>20</td><td>88.28%</td><td>89.71%</td><td>94.62%</td><td>73.10%</td><td>2,367</td><td>0,370</td><td>370,0 s</td></tr><tr><td>AdamW</td><td>ok</td><td>20</td><td>86.91%</td><td>93.11%</td><td>95.62%</td><td>73.97%</td><td>2,327</td><td>0,378</td><td>371,8 s</td></tr><tr><td>MuSGD</td><td>ok</td><td>20</td><td>92.17%</td><td>93.01%</td><td>96.90%</td><td>76.27%</td><td>2,256</td><td>0,399</td><td>417,0 s</td></tr></tbody></table>
+</div><div class='grid'><div class='panel'>
+<div class="chart-title">Objective score optimizer 20 epoch</div>
+<div class="bar-chart">
+<div class="bar-row"><span class="bar-label">SGD</span><span class="bar-track"><span class="bar-fill" style="width:39.10%;background:#3577a8"></span></span><b>0,39</b></div>
+<div class="bar-row"><span class="bar-label">Adam</span><span class="bar-track"><span class="bar-fill" style="width:36.97%;background:#3577a8"></span></span><b>0,37</b></div>
+<div class="bar-row"><span class="bar-label">AdamW</span><span class="bar-track"><span class="bar-fill" style="width:37.82%;background:#3577a8"></span></span><b>0,38</b></div>
+<div class="bar-row"><span class="bar-label">MuSGD</span><span class="bar-track"><span class="bar-fill" style="width:39.85%;background:#2f7d57"></span></span><b>0,40</b></div>
+</div>
+</div>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/results.png" alt="Kurva training final: loss, precision, recall, mAP"><figcaption>Kurva training final: loss, precision, recall, mAP</figcaption></figure>
+</div></section>
+<section><h2>Evaluasi Model</h2>
+<p>Evaluasi dilakukan pada split validasi dan test. Best epoch training final berada di epoch 50 dengan precision 94.68%, recall 94.29%, mAP50 97.91%, dan mAP50-95 77.55%.</p>
+<div class='table-scroll'>
+<table><thead><tr><th>Split</th><th>Precision</th><th>Recall</th><th>mAP50</th><th>mAP50-95</th></tr></thead><tbody><tr><td>Validasi</td><td>92.31%</td><td>92.82%</td><td>97.12%</td><td>76.45%</td></tr><tr><td>Test</td><td>93.12%</td><td>94.65%</td><td>97.54%</td><td>76.57%</td></tr></tbody></table>
+</div><div class='table-scroll'>
+<table><thead><tr><th>Kelas</th><th>mAP50-95 validasi</th><th>mAP50-95 test</th></tr></thead><tbody><tr><td>kurang masak</td><td>75.41%</td><td>71.87%</td></tr><tr><td>masak</td><td>82.07%</td><td>84.20%</td></tr><tr><td>mentah</td><td>72.57%</td><td>74.14%</td></tr><tr><td>terlalu masak</td><td>75.74%</td><td>76.07%</td></tr></tbody></table>
+</div><div class='gallery'>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/confusion_matrix.png" alt="Confusion matrix training run"><figcaption>Confusion matrix training run</figcaption></figure>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/confusion_matrix_normalized.png" alt="Confusion matrix normalized"><figcaption>Confusion matrix normalized</figcaption></figure>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/BoxPR_curve.png" alt="Precision-recall curve"><figcaption>Precision-recall curve</figcaption></figure>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/BoxF1_curve.png" alt="F1-confidence curve"><figcaption>F1-confidence curve</figcaption></figure>
+</div></section>
+<section><h2>Contoh Prediksi Validasi</h2>
+<p>Contoh prediksi memperlihatkan kualitas bounding box dan label pada data yang tidak dipakai sebagai training langsung. Ini membantu user non-teknis memverifikasi hasil secara visual.</p>
+<div class='gallery'>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/val_batch0_pred.jpg" alt="Prediksi validasi batch 0"><figcaption>Prediksi validasi batch 0</figcaption></figure>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/val_batch1_pred.jpg" alt="Prediksi validasi batch 1"><figcaption>Prediksi validasi batch 1</figcaption></figure>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/val_batch0_labels.jpg" alt="Ground truth validasi batch 0"><figcaption>Ground truth validasi batch 0</figcaption></figure>
+<figure class="image-card"><img src="../runs/detect/palm_oil_optimized-2/val_batch1_labels.jpg" alt="Ground truth validasi batch 1"><figcaption>Ground truth validasi batch 1</figcaption></figure>
+</div></section>
+<section><h2>Benchmark Runtime dan Artifact Deployment</h2>
+<p>Benchmark dilakukan untuk memahami trade-off ukuran input, latency, FPS, dan ukuran artifact. Default deployment cepat memakai ONNX/TFLite non-INT8; INT8 hanya dijalankan saat diperlukan karena tahap kalibrasinya mahal waktu.</p>
+<div class='table-scroll'>
+<table><thead><tr><th>imgsz</th><th>Samples</th><th>Mean</th><th>Median</th><th>P95</th><th>FPS</th></tr></thead><tbody><tr><td>640</td><td>50</td><td>3,074 ms</td><td>3,070 ms</td><td>3,208 ms</td><td>325,3</td></tr><tr><td>1.024</td><td>50</td><td>4,089 ms</td><td>4,093 ms</td><td>4,179 ms</td><td>244,6</td></tr></tbody></table>
+</div>
+<div class='table-scroll'>
+<table><thead><tr><th>Format</th><th>Ukuran</th><th>File</th></tr></thead><tbody><tr><td>PyTorch PT</td><td>5,931 MB</td><td>best.pt</td></tr><tr><td>ONNX</td><td>11,691 MB</td><td>best.onnx</td></tr><tr><td>TFLite FP16</td><td>5,863 MB</td><td>best_float16.tflite</td></tr><tr><td>TFLite FP32</td><td>11,645 MB</td><td>best_float32.tflite</td></tr><tr><td>TFLite INT8</td><td>Belum dibuat</td><td>best_int8.tflite</td></tr><tr><td>TFLite full integer quant</td><td>Belum dibuat</td><td>best_full_integer_quant.tflite</td></tr><tr><td>TFLite integer quant</td><td>Belum dibuat</td><td>best_integer_quant.tflite</td></tr></tbody></table>
+</div>
+<div class='grid'><div class='panel'>
+<div class="chart-title">FPS benchmark inferensi</div>
+<div class="bar-chart">
+<div class="bar-row"><span class="bar-label">imgsz 640</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:#27ae60"></span></span><b>325,34</b></div>
+<div class="bar-row"><span class="bar-label">imgsz 1024</span><span class="bar-track"><span class="bar-fill" style="width:75.17%;background:#27ae60"></span></span><b>244,57</b></div>
+</div>
+</div><div class='panel'>
+<div class="chart-title">Ukuran artifact model</div>
+<div class="bar-chart">
+<div class="bar-row"><span class="bar-label">PyTorch PT</span><span class="bar-track"><span class="bar-fill" style="width:50.73%;background:#9b51e0"></span></span><b>5,93</b></div>
+<div class="bar-row"><span class="bar-label">ONNX</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:#9b51e0"></span></span><b>11,69</b></div>
+<div class="bar-row"><span class="bar-label">TFLite FP16</span><span class="bar-track"><span class="bar-fill" style="width:50.15%;background:#9b51e0"></span></span><b>5,86</b></div>
+<div class="bar-row"><span class="bar-label">TFLite FP32</span><span class="bar-track"><span class="bar-fill" style="width:99.61%;background:#9b51e0"></span></span><b>11,64</b></div>
+</div>
+</div></div>
+</section>
+<section><h2>Rekomendasi Lanjutan</h2>
+<div class='grid-3'><div class='panel'><h3>Data lapangan</h3><p>Tambah variasi kamera, jarak, cahaya, dan kondisi buah agar generalisasi meningkat.</p></div>
+<div class='panel'><h3>Review threshold</h3><p>Gunakan diagnostic confidence sweep untuk kasus tanpa bounding box sebelum menurunkan threshold produksi.</p></div>
+<div class='panel'><h3>Deployment bertahap</h3><p>Mulai dari ONNX/TFLite cepat, lalu jalankan INT8 saat target perangkat dan kalibrasi sudah final.</p></div></div>
+</section>
+</main></body></html>
